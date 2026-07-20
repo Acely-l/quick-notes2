@@ -1,34 +1,37 @@
-function NoteList({ notes, deleteNote }) {
+function NoteList({ notes, deleteNote, setEditingNote }) {
+  if (notes.length === 0) {
+    return (
+      <p className="text-center text-muted">
+        No notes yet.
+      </p>
+    );
+  }
+
   return (
-    <div className="mt-4">
+    <div>
+      {notes.map((note) => (
+        <div key={note.id} className="card mb-3 shadow-sm">
+          <div className="card-body">
+            <h5>{note.title}</h5>
 
-      {notes.length === 0 ? (
-        <p className="text-center text-muted">
-          Henüz not eklenmedi.
-        </p>
-      ) : (
-        notes.map((note) => (
-          <div key={note.id} className="card mb-3">
+            <p>{note.content}</p>
 
-            <div className="card-body">
+            <button
+              className="btn btn-warning me-2"
+              onClick={() => setEditingNote(note)}
+            >
+              Edit
+            </button>
 
-              <h5>{note.title}</h5>
-
-              <p>{note.content}</p>
-
-              <button
-                className="btn btn-danger"
-                onClick={() => deleteNote(note.id)}
-              >
-                🗑️ Sil
-              </button>
-
-            </div>
-
+            <button
+              className="btn btn-danger"
+              onClick={() => deleteNote(note.id)}
+            >
+              Delete
+            </button>
           </div>
-        ))
-      )}
-
+        </div>
+      ))}
     </div>
   );
 }

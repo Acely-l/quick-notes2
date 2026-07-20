@@ -1,52 +1,57 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-function NoteForm({ addNote }) {
-
+function NoteForm({ addNote, editingNote, updateNote }) {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
 
-  const handleSubmit = () => {
-
-    if (title.trim() === "" || content.trim() === "") {
-      alert("Lütfen tüm alanları doldurun.");
-      return;
+  useEffect(() => {
+    if (editingNote) {
+      setTitle(editingNote.title);
+      setContent(editingNote.content);
+    } else {
+      setTitle("");
+      setContent("");
     }
+  }, [editingNote]);
 
-    addNote(title, content);
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (!title.trim() || !content.trim()) return;
+
+    if (editingNote) {
+      updateNote(editingNote.id, title, content);
+    } else {
+      addNote(title, content);
+    }
 
     setTitle("");
     setContent("");
   };
 
   return (
-    <div className="card p-4">
-
+    <form onSubmit={handleSubmit} className="mb-4">
       <input
-        className="form-control mb-3"
-        placeholder="Başlık"
+        type="text"
+        className="form-control mb-2"
+        placeholder="Note Title"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
       />
 
       <textarea
-        className="form-control mb-3"
-        rows="4"
-        placeholder="Notunuzu yazın..."
+        className="form-control mb-2"
+        placeholder="Note Content"
+        rows="3"
         value={content}
         onChange={(e) => setContent(e.target.value)}
-      ></textarea>
+      />
 
-      <button
-        className="btn btn-primary"
-        onClick={handleSubmit}
-      >
-        Kaydet
+      <button className="btn btn-primary w-100">
+        {editingNote ? "Update Note" : "Add Note"}
       </button>
-
-    </div>
+    </form>
   );
-  
 }
 
 export default NoteForm;
- 
